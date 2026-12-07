@@ -3,9 +3,10 @@
 #
 # Built the way CI builds it: the whole workspace, its test binaries, and the fuzz targets in backend/fuzz (a separate
 # workspace, built with --cfg fuzzing on stable as CI's fuzz clippy step does). CI's "Storage tests" are not prepared:
-# they need a DynamoDB service, which the scan cannot run. The toolchain follows rust-toolchain, and protoc comes from
-# Ubuntu's protobuf-compiler, as in CI.
-FROM ubuntu:26.04
+# they need a DynamoDB service, which the scan cannot run. The toolchain follows rust-toolchain. The base is Debian 13
+# (trixie), which the backend and frontend Dockerfiles build production on, and protoc comes from its
+# protobuf-compiler, as there.
+FROM debian:trixie
 ENV DEBIAN_FRONTEND=noninteractive \
     LANG=C.UTF-8 \
     LC_ALL=C.UTF-8
